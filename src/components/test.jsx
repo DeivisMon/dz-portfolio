@@ -175,8 +175,8 @@ export default function PhotographerAbout() {
 
           {/* STATS */}
           <div
-            className="mt-2 md:mt-4 hidden xl:flex items-center justify-start
-          gap-x-2 md:gap-x-6 gap-y-1 text-[clamp(0.72rem,1vw,2.5rem)]
+            className="mt-2 md:mt-2 hidden xl:flex items-center
+          gap-x-2 md:gap-x-12 text-[clamp(0.72rem,1vw,2.5rem)]
           text-muted font-extralight tracking-wide text-center"
             style={{ maxWidth: "720px" }}
           >

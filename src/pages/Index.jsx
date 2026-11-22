@@ -1,8 +1,8 @@
 import { useResponsive } from "../hooks/useResponsive";
 import PageSlideInTransitions from "../components/layout/PageSlideInTransitions";
+import IndexComponent from "../components/IndexComponent";
 import WiperDesktop from "../components/layout/WiperDesktop";
 import WiperMobile from "../components/layout/WiperMobile";
-import IndexComponent from "../components/IndexComponent";
 
 export default function Index() {
   const { isTouchDevice } = useResponsive();
@@ -12,9 +12,7 @@ export default function Index() {
       <PageSlideInTransitions>
         <IndexComponent />
       </PageSlideInTransitions>
-
-      {!isTouchDevice ? <WiperDesktop /> : <WiperDesktop />}
-      {/* {!isTouchDevice ? <Wiper /> : ""} */}
+      {!isTouchDevice ? <WiperDesktop /> : <WiperMobile />}
     </>
   );
 }
