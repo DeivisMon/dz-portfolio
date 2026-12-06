@@ -160,6 +160,7 @@ export default function Loader({ onComplete }) {
       tl.to(
         circle1Ref.current,
         {
+          opacity: [0, 1],
           strokeDashoffset: circumference * (1 - progress),
           duration: 0.4,
           ease: "expo.out",
@@ -171,6 +172,7 @@ export default function Loader({ onComplete }) {
       tl.to(
         circle2Ref.current,
         {
+          opacity: [0, 1],
           strokeDashoffset: circumference * (1 - progress),
           duration: 0.4,
           ease: "expo.out",
@@ -193,6 +195,7 @@ export default function Loader({ onComplete }) {
       tl.to(
         circle4Ref.current,
         {
+          opacity: [0, 1],
           strokeDashoffset: circumference * (1 - progress),
           duration: 0.4,
           ease: "expo.out",
@@ -204,6 +207,7 @@ export default function Loader({ onComplete }) {
       tl.to(
         circle5Ref.current,
         {
+          opacity: [0, 1],
           strokeDashoffset: circumference * (1 - progress),
           duration: 0.4,
           ease: "expo.out",
@@ -220,7 +224,7 @@ export default function Loader({ onComplete }) {
         opacity: 0,
         rotateX: 75,
         duration: 0.85,
-        scale: 0.75,
+        // scale: 0.75,
         ease: "expo.in",
       },
       "-=0.1",
@@ -372,7 +376,7 @@ export default function Loader({ onComplete }) {
       {/* Counter with Circle (on top) */}
       <div
         ref={counterContainerRef}
-        className="absolute inset-0 flex scale-50 lg:scale-75 items-center justify-center pointer-events-none"
+        className="absolute inset-0 flex scale-30 lg:scale-75 items-center justify-center pointer-events-none"
       >
         <div className="relative flex items-center justify-center">
           <span></span>

@@ -585,10 +585,10 @@ export default function PortfolioComponent() {
   // Transition Overlays
 
   useLayoutEffect(() => {
-    gsap.set(leftOverlayRef.current, { xPercent: -130, skewX: -10 });
-    gsap.set(rightOverlayRef.current, { xPercent: 130, skewX: -10 });
-    gsap.set(helper1OverlayRef.current, { xPercent: -130, skewX: -10 });
-    gsap.set(helper2OverlayRef.current, { xPercent: 130, skewX: -10 });
+    gsap.set(leftOverlayRef.current, { xPercent: 180, skewX: -10 });
+    gsap.set(rightOverlayRef.current, { xPercent: 180, skewX: -10 });
+    gsap.set(helper1OverlayRef.current, { xPercent: 180, skewX: -10 });
+    gsap.set(helper2OverlayRef.current, { xPercent: 180, skewX: -10 });
   }, []);
 
   const showTransitionOverlays = useCallback((onComplete) => {
@@ -631,22 +631,22 @@ export default function PortfolioComponent() {
     const tl = gsap.timeline();
     tl.to(
       leftOverlayRef.current,
-      { xPercent: -130, duration: 0.95, ease: "power3.inOut" },
+      { xPercent: 180, duration: 0.95, ease: "power3.inOut" },
       0.25,
     )
       .to(
         rightOverlayRef.current,
-        { xPercent: 130, duration: 0.95, ease: "power3.inOut" },
+        { xPercent: 180, duration: 0.95, ease: "power3.inOut" },
         0.25,
       )
       .to(
         helper1OverlayRef.current,
-        { xPercent: -130, duration: 0.8, ease: "power3.inOut" },
+        { xPercent: 180, duration: 0.8, ease: "power3.inOut" },
         0.15,
       )
       .to(
         helper2OverlayRef.current,
-        { xPercent: 130, duration: 0.8, ease: "power3.inOut" },
+        { xPercent: 180, duration: 0.8, ease: "power3.inOut" },
         0.15,
       );
   }, []);
@@ -701,7 +701,7 @@ export default function PortfolioComponent() {
     const container = itemsRef.current;
     if (!container) return;
 
-    gsap.set(container, { opacity: 0, y: 10 });
+    gsap.set(container, { opacity: 0, x: "-10vw" });
 
     const imgs = Array.from(container.querySelectorAll("img")).slice(0, 8);
     const ready = imgs.map((img) =>
@@ -716,7 +716,7 @@ export default function PortfolioComponent() {
     Promise.all(ready).then(() => {
       gsap.to(container, {
         opacity: 1,
-        y: 0,
+        x: 0,
         duration: 1.5,
         ease: "power3.inOut",
       });
@@ -923,19 +923,19 @@ export default function PortfolioComponent() {
         {/* Transition overlays */}
         <div
           ref={leftOverlayRef}
-          className="pointer-events-none fixed bottom-0 left-0 h-[calc(100dvh-64px)] xl:h-[calc(100dvh-148px)] w-2/3 bg-bckg z-[501]"
+          className="pointer-events-none fixed bottom-0 left-0 h-[calc(100dvh-64px)] xl:h-[calc(100dvh-148px)] w-2/3 bg-bckg z-[400]"
         />
         <div
           ref={rightOverlayRef}
-          className="pointer-events-none fixed bottom-0 right-0 h-[calc(100dvh-64px)] xl:h-[calc(100dvh-148px)] w-2/3 bg-surface z-[501]"
+          className="pointer-events-none fixed bottom-0 right-0 h-[calc(100dvh-64px)] xl:h-[calc(100dvh-148px)] w-2/3 bg-surface z-[400]"
         />
         <div
           ref={helper1OverlayRef}
-          className="pointer-events-none fixed bottom-0 left-0 h-[calc(100dvh-64px)] xl:h-[calc(100dvh-148px)] w-2/3 bg-surface z-[502]"
+          className="pointer-events-none fixed bottom-0 left-0 h-[calc(100dvh-64px)] xl:h-[calc(100dvh-148px)] w-2/3 bg-surface z-[401]"
         />
         <div
           ref={helper2OverlayRef}
-          className="pointer-events-none fixed bottom-0 right-0 h-[calc(100dvh-64px)] xl:h-[calc(100dvh-148px)] w-2/3 bg-bckg z-[502]"
+          className="pointer-events-none fixed bottom-0 right-0 h-[calc(100dvh-64px)] xl:h-[calc(100dvh-148px)] w-2/3 bg-bckg z-[401]"
         />
       </div>
 

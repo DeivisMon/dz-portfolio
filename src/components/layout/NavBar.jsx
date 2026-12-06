@@ -281,7 +281,7 @@ export default function NavBar() {
       </div>
 
       {/* Marquee */}
-      <Marquee className="fixed hidden xl:block left-0 top-8 xl:top-37 z-[999]" />
+      <Marquee className="fixed hidden xl:block left-0 top-8 xl:top-37 z-[999] border-b border-muted/30" />
 
       {/* Fullscreen menu overlay */}
       <AnimatePresence>
