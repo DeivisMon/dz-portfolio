@@ -1,23 +1,18 @@
-import { useState, useEffect } from "react";
+import { useResponsive } from "../hooks/useResponsive";
 import PageSlideInTransitions from "../components/layout/PageSlideInTransitions";
 import PhotographerAbout from "../components/test";
 import WiperDesktop from "../components/layout/WiperDesktop";
 import WiperMobile from "../components/layout/WiperMobile";
 
 export default function AboutMe() {
-  const [isTouchDevice, setIsTouchDevice] = useState(false);
-
-  useEffect(() => {
-    const hasTouch = "ontouchstart" in window || navigator.maxTouchPoints > 0;
-    setIsTouchDevice(hasTouch);
-  }, []);
+  const { isResponsive } = useResponsive();
 
   return (
     <>
       <PageSlideInTransitions>
         <PhotographerAbout />
       </PageSlideInTransitions>
-      {!isTouchDevice ? <WiperDesktop /> : <WiperMobile />}
+      {!isResponsive ? <WiperDesktop /> : <WiperMobile />}
     </>
   );
 }

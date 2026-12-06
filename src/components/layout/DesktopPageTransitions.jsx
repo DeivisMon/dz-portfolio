@@ -28,7 +28,7 @@ export default function DesktopPageTransitions({ children }) {
     animate: { y: 0 },
     exit: {
       y: "15vh",
-      scale: 1.05,
+      scale: 1.075,
       skewZ: 100,
       transition: {
         duration: 0.5,

@@ -5,14 +5,14 @@ import WiperDesktop from "../components/layout/WiperDesktop";
 import WiperMobile from "../components/layout/WiperMobile";
 
 export default function Index() {
-  const { isTouchDevice } = useResponsive();
+  const { isResponsive } = useResponsive();
 
   return (
     <>
       <PageSlideInTransitions>
         <IndexComponent />
       </PageSlideInTransitions>
-      {!isTouchDevice ? <WiperDesktop /> : <WiperMobile />}
+      {!isResponsive ? <WiperDesktop /> : <WiperMobile />}
     </>
   );
 }

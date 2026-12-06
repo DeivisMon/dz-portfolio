@@ -944,18 +944,20 @@ export default function PortfolioComponent() {
         ref={menuWrapperRef}
         initial={false}
         animate={{
-          y: mobileControlsVisible ? 0 : -64,
+          // x: mobileControlsVisible ? 0 : -100,
           opacity: mobileControlsVisible ? 1 : 0,
+          scaleX: mobileControlsVisible ? 1 : 0.25,
           pointerEvents: mobileControlsVisible ? "auto" : "none",
         }}
+        exit={{ opacity: 0, scaleX: 0.25, y: -10, pointerEvents: "none" }}
         transition={{
-          delay: 0.25,
-          duration: 1,
+          delay: 0.15,
+          duration: 0.5,
           ease: [0.22, 1, 0.36, 1],
         }}
         className={`${
           responsive.isMobile || responsive.isTablet ? "flex" : "hidden"
-        } fixed top-16 left-0 z-[502] w-full bg-bckg items-start justify-between px-6 pt-2`}
+        } fixed top-0 left-0 z-[502] w-full bg-bckg items-start justify-between px-6 pt-2 mt-[63px]`}
       >
         {/* Layout */}
         <div
