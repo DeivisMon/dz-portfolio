@@ -360,11 +360,11 @@ export default function Loader({ onComplete }) {
       {/* Cross lines (grow in, then exit) */}
       <div className="preloader-progress absolute inset-0 z-20 flex items-center justify-center pointer-events-none">
         <div
-          className="progress-bar-x absolute h-px w-full bg-header"
+          className="progress-bar-x absolute h-px w-full bg-header/50"
           style={{ transform: "scaleX(0)" }}
         />
         <div
-          className="progress-bar-y absolute w-px h-full bg-header"
+          className="progress-bar-y absolute w-px h-full bg-header/50"
           style={{ transform: "scaleY(0)" }}
         />
       </div>

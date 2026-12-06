@@ -585,10 +585,10 @@ export default function PortfolioComponent() {
   // Transition Overlays
 
   useLayoutEffect(() => {
-    gsap.set(leftOverlayRef.current, { xPercent: -130, skewX: -13 });
-    gsap.set(rightOverlayRef.current, { xPercent: 130, skewX: -13 });
-    gsap.set(helper1OverlayRef.current, { xPercent: -130, skewX: -13 });
-    gsap.set(helper2OverlayRef.current, { xPercent: 130, skewX: -13 });
+    gsap.set(leftOverlayRef.current, { xPercent: -130, skewX: -10 });
+    gsap.set(rightOverlayRef.current, { xPercent: 130, skewX: -10 });
+    gsap.set(helper1OverlayRef.current, { xPercent: -130, skewX: -10 });
+    gsap.set(helper2OverlayRef.current, { xPercent: 130, skewX: -10 });
   }, []);
 
   const showTransitionOverlays = useCallback((onComplete) => {
@@ -896,7 +896,7 @@ export default function PortfolioComponent() {
       <div
         className={`${
           responsive.isMobile || responsive.isTablet ? "hidden" : "flex"
-        } cursor-no-distort fixed right-[-0.5rem] z-[990] xl:h-[calc(100dvh)] w-1/3 pt-24 flex-col justify-start items-end mix-blend-difference select-none pointer-events-none`}
+        } cursor-no-distort fixed right-[-0.5rem] z-[500] xl:h-[calc(100dvh)] w-1/3 pt-24 flex-col justify-start items-end mix-blend-difference select-none pointer-events-none`}
       >
         {filters.map((filter, index) => (
           <FilterButton
@@ -923,33 +923,33 @@ export default function PortfolioComponent() {
         {/* Transition overlays */}
         <div
           ref={leftOverlayRef}
-          className="pointer-events-none fixed top-0 left-0 h-full w-2/3 bg-bckg z-[40]"
+          className="pointer-events-none fixed bottom-0 left-0 h-[calc(100dvh-64px)] xl:h-[calc(100dvh-148px)] w-2/3 bg-bckg z-[501]"
         />
         <div
           ref={rightOverlayRef}
-          className="pointer-events-none fixed top-0 right-0 h-full w-2/3 bg-surface z-[40]"
+          className="pointer-events-none fixed bottom-0 right-0 h-[calc(100dvh-64px)] xl:h-[calc(100dvh-148px)] w-2/3 bg-surface z-[501]"
         />
         <div
           ref={helper1OverlayRef}
-          className="pointer-events-none fixed top-0 left-0 h-full w-2/3 bg-surface z-[41]"
+          className="pointer-events-none fixed bottom-0 left-0 h-[calc(100dvh-64px)] xl:h-[calc(100dvh-148px)] w-2/3 bg-surface z-[502]"
         />
         <div
           ref={helper2OverlayRef}
-          className="pointer-events-none fixed top-0 right-0 h-full w-2/3 bg-bckg z-[41]"
+          className="pointer-events-none fixed bottom-0 right-0 h-[calc(100dvh-64px)] xl:h-[calc(100dvh-148px)] w-2/3 bg-bckg z-[502]"
         />
       </div>
 
       {/* Mobile Controls */}
       <Motion.div
         ref={menuWrapperRef}
-        initial={false}
+        initial={{ opacity: 0, scaleX: 0.25, pointerEvents: "none" }}
         animate={{
           // x: mobileControlsVisible ? 0 : -100,
           opacity: mobileControlsVisible ? 1 : 0,
           scaleX: mobileControlsVisible ? 1 : 0.25,
           pointerEvents: mobileControlsVisible ? "auto" : "none",
         }}
-        exit={{ opacity: 0, scaleX: 0.25, y: -10, pointerEvents: "none" }}
+        exit={{ opacity: 0, scaleX: 1.75, pointerEvents: "none" }}
         transition={{
           delay: 0.15,
           duration: 0.5,
@@ -957,7 +957,7 @@ export default function PortfolioComponent() {
         }}
         className={`${
           responsive.isMobile || responsive.isTablet ? "flex" : "hidden"
-        } fixed top-0 left-0 z-[502] w-full bg-bckg items-start justify-between px-6 pt-2 mt-[63px]`}
+        } fixed top-0 left-0 z-[499] w-full bg-bckg items-start justify-between px-6 pt-2 mt-[63px]`}
       >
         {/* Layout */}
         <div
