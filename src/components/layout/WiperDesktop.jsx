@@ -33,7 +33,7 @@ export default function WiperDesktop() {
       initial={{ scaleY: 1, opacity: 1 }}
       animate={{ scaleY: 0, opacity: 1 }}
       transition={{
-        delay: 0.5,
+        delay: 0.75,
         duration: 0.95,
         ease: [0.65, 0, 0.35, 1],
       }}

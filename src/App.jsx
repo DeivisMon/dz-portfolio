@@ -4,7 +4,7 @@ import { AnimatePresence } from "framer-motion";
 import { useResponsive } from "./hooks/useResponsive";
 import { useSliderStore } from "./store/sliderStore";
 import DesktopPageTransitions from "./components/layout/DesktopPageTransitions";
-import MobilePageTransition from "./components/layout/MobilePageTransition";
+import MobilePageTransitions from "./components/layout/MobilePageTransitions";
 import Loader from "./components/utils/Loader";
 import Index from "./pages/Index";
 import Portfolio from "./pages/Portfolio";
@@ -61,14 +61,14 @@ export default function App() {
             <>
               <NavBar />
               <AnimatePresence mode="wait">
-                <DesktopPageTransitions key={location.pathname}>
+                <MobilePageTransitions key={location.pathname}>
                   <Routes location={location} key={location.pathname}>
                     <Route path="/" element={<Index />} />
                     <Route path="/portfolio" element={<Portfolio />} />
                     <Route path="/kontaktai" element={<Contact />} />
                     <Route path="/apie-mane" element={<AboutMe />} />
                   </Routes>
-                </DesktopPageTransitions>
+                </MobilePageTransitions>
               </AnimatePresence>
             </>
           )}

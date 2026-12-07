@@ -149,7 +149,7 @@ const FilterButton = ({ filter, isActive, onClick, index }) => {
     return text.split("").map((char, i) => (
       <span
         key={i}
-        className={`relative inline-block uppercase tracking-[0.4em] transition-colors duration-300 ${
+        className={`relative inline-block uppercase tracking-[0.4em] transition-colors duration-300 text-shadow-lg/30 ${
           isActive
             ? "text-accent pt-[2px] border-b border-border/50 text-shadow-lg/20"
             : "text-text"
@@ -172,7 +172,7 @@ const FilterButton = ({ filter, isActive, onClick, index }) => {
           isActive ? "scale-x-100 opacity-100" : "scale-x-0 opacity-0"
         }`}
       ></span>
-      <h1 ref={h1Ref} className={`inline-block uppercase`}>
+      <h1 ref={h1Ref} className={`inline-block uppercase `}>
         {renderTitle(filter.label)}
       </h1>
       <p
@@ -602,22 +602,22 @@ export default function PortfolioComponent() {
     tl.to(
       leftOverlayRef.current,
       { xPercent: 74.5, duration: 1.25, ease: "power3.inOut" },
-      0.0425,
+      0.2425,
     )
       .to(
         rightOverlayRef.current,
         { xPercent: -74.5, duration: 1.25, ease: "power3.inOut" },
-        0.0425,
+        0.2425,
       )
       .to(
         helper1OverlayRef.current,
-        { xPercent: 130, duration: 1.25, ease: "power3.inOut" },
-        0,
+        { xPercent: 120, duration: 1.25, ease: "power3.inOut" },
+        0.2,
       )
       .to(
         helper2OverlayRef.current,
-        { xPercent: -130, duration: 1.25, ease: "power3.inOut" },
-        0,
+        { xPercent: -120, duration: 1.25, ease: "power3.inOut" },
+        0.2,
       );
   }, []);
 
@@ -701,7 +701,7 @@ export default function PortfolioComponent() {
     const container = itemsRef.current;
     if (!container) return;
 
-    gsap.set(container, { opacity: 0, x: "-10vw" });
+    gsap.set(container, { x: "-5vw" });
 
     const imgs = Array.from(container.querySelectorAll("img")).slice(0, 8);
     const ready = imgs.map((img) =>
@@ -715,7 +715,6 @@ export default function PortfolioComponent() {
 
     Promise.all(ready).then(() => {
       gsap.to(container, {
-        opacity: 1,
         x: 0,
         duration: 1.5,
         ease: "power3.inOut",

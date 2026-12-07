@@ -15,7 +15,7 @@ export default function PageSlideInTransition({ children }) {
       opacity: 1,
       scale: 1,
       transition: {
-        delay: responsive.isMobile || responsive.isTablet ? 1.75 : 0.65,
+        delay: responsive.isMobile || responsive.isTablet ? 1.75 : 0.875,
         duration: 0.5,
         ease: [0.53, 0.2, 0.17, 1],
       },

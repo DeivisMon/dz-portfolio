@@ -98,7 +98,7 @@ export default function PhotographerQuoteSlide() {
         <div
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
-          className="relative overflow-hidden h-[144px] flex flex-col items-between justify-center"
+          className="relative overflow-hidden h-[144px] flex flex-col items-between justify-center rounded-lg bg-surface/50 backdrop-blur-[100px]"
         >
           <span
             aria-hidden="true"
