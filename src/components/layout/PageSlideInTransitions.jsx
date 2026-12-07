@@ -6,13 +6,11 @@ export default function PageSlideInTransition({ children }) {
 
   const containerVariants = {
     hidden: {
-      y: responsive.isMobile || responsive.isTablet ? 25 : 25,
-      opacity: 1,
-      scale: 0.95,
+      y: responsive.isMobile || responsive.isTablet ? 0 : 25,
+      scale: responsive.isMobile || responsive.isTablet ? 1 : 0.95,
     },
     show: {
       y: 0,
-      opacity: 1,
       scale: 1,
       transition: {
         delay: responsive.isMobile || responsive.isTablet ? 1.75 : 0.875,

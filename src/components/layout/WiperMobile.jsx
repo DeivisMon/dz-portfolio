@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect } from "react";
+import { useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import { usePageTransition } from "../../context/TransitionContext";
 
@@ -29,7 +29,7 @@ export default function WiperMobile() {
         height: "100vh",
         zIndex: 1000,
         willChange: "transform",
-        transformOrigin: "top",
+        transformOrigin: "bottom",
       }}
       initial={{ scaleY: 1, opacity: 1 }}
       animate={{ scaleY: 0, opacity: 1 }}
