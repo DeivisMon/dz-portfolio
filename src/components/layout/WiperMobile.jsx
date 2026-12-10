@@ -34,7 +34,7 @@ export default function WiperMobile() {
       initial={{ scaleY: 1, opacity: 1 }}
       animate={{ scaleY: 0, opacity: 1 }}
       transition={{
-        delay: 1.6,
+        delay: 1.7,
         duration: 0.95,
         ease: [0.65, 0, 0.35, 1],
       }}
