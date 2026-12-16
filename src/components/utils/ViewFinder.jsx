@@ -39,7 +39,7 @@ const overlayVariants = {
   },
 };
 
-export function ViewfinderFrame({
+export default function ViewfinderFrame({
   children,
   className = "",
   iso = 200,

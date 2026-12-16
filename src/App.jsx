@@ -14,7 +14,7 @@ import NavBar from "./components/layout/NavBar";
 import CustomCursor from "./components/utils/CustomCursor";
 import DistortionCursor from "./components/utils/DistortionCursor";
 import ShaderCursor from "./components/utils/ShaderCursor";
-import MovingBackground from "./components/utils/MovingBackgound";
+import MovingBackground from "./components/utils/MovingBackground";
 
 export default function App() {
   const [isLoaded, setIsLoaded] = useState(false);

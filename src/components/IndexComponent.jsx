@@ -31,6 +31,9 @@ export default function IndexComponent() {
       AUTO_SCROLL_SPEED: 0.6,
       AUTO_SCROLL_DELAY: 2000,
       USER_IDLE_DELAY: 100,
+      SCALE_MIN: 0.95, // how small slides get at full speed
+      SCALE_GAP: 100, // gap (px) that counts as "full speed"
+      SCALE_LERP: 0.1, // smoothing, lower = softer in and out
       get VISIBILITY_BUFFER() {
         return Math.max(
           (window.innerWidth / 2 + 255) *
@@ -47,6 +50,7 @@ export default function IndexComponent() {
       currentX: 0,
       targetX: 0,
       slideWidth: 0,
+      sequenceWidth: 0,
       slides: [],
       isDragging: false,
       startX: 0,
@@ -59,6 +63,7 @@ export default function IndexComponent() {
       dragDistance: 0,
       hasActuallyDragged: false,
       snapTimeout: null,
+      scaleAmount: 0,
 
       // Auto-scroll state
       autoScrollActive: false,
@@ -136,14 +141,6 @@ export default function IndexComponent() {
       return slide;
     }
 
-    function getSlideFullWidth(slide) {
-      const rect = slide.getBoundingClientRect();
-      const styles = window.getComputedStyle(slide);
-      const marginLeft = parseFloat(styles.marginLeft);
-      const marginRight = parseFloat(styles.marginRight);
-      return rect.width + marginLeft + marginRight;
-    }
-
     function initializeSlides() {
       const track = sliderRef.current?.querySelector(".slide-track");
       if (!track) return;
@@ -151,42 +148,44 @@ export default function IndexComponent() {
       track.innerHTML = "";
       state.slides = [];
 
-      const copies = 8;
-      const totalSlides = totalSlideCount * copies;
-
-      for (let i = 0; i < totalSlides; i++) {
+      for (let i = 0; i < totalSlideCount * 8; i++) {
         const slide = createSlideElement(i);
         track.appendChild(slide);
         state.slides.push(slide);
       }
 
-      const firstSlide = track.querySelector(".slide");
-
+      // Slide pitch straight from the CSS, so no measurement and no dependence on transforms
       if (isVerticalMobile) {
-        state.slideWidth = window.innerWidth;
+        state.slideWidth = window.innerWidth; // 99vw + 2 × 0.5vw
       } else if (isHorizontalMobile) {
-        state.slideWidth = 185;
+        state.slideWidth = 185; // 180px + 2 × 2.5px
       } else {
-        state.slideWidth = getSlideFullWidth(firstSlide);
+        state.slideWidth = window.innerWidth * 0.25; // 24.75vw + 2 × 0.125vw
       }
 
-      const startOffset = -(totalSlideCount * state.slideWidth * 2);
+      state.sequenceWidth = state.slideWidth * totalSlideCount;
+
+      const startOffset = -(state.sequenceWidth * 2);
       state.currentX = startOffset;
       state.targetX = startOffset;
+      state.lastX = startOffset;
     }
 
     function updateSlidePositions() {
       const track = sliderRef.current?.querySelector(".slide-track");
       if (!track) return;
 
-      const sequenceWidth = state.slideWidth * totalSlideCount;
+      const seq = state.sequenceWidth;
 
-      if (state.currentX > -sequenceWidth * 1) {
-        state.currentX -= sequenceWidth;
-        state.targetX -= sequenceWidth;
-      } else if (state.currentX < -sequenceWidth * 4) {
-        state.currentX += sequenceWidth;
-        state.targetX += sequenceWidth;
+      while (state.currentX > -seq) {
+        state.currentX -= seq;
+        state.targetX -= seq;
+        state.lastX -= seq;
+      }
+      while (state.currentX < -seq * 4) {
+        state.currentX += seq;
+        state.targetX += seq;
+        state.lastX += seq;
       }
 
       track.style.transform = `translate3d(${state.currentX}px, 0, 0)`;
@@ -214,6 +213,19 @@ export default function IndexComponent() {
 
         img.style.transform = `translateX(${parallaxOffset}px) scale(${config.IMAGE_SCALE})`;
       });
+    }
+
+    function updateScale() {
+      const gap = Math.abs(state.targetX - state.currentX);
+      let amount = Math.min(gap / config.SCALE_GAP, 1);
+
+      // while the user is actively dragging, stay shrunk even when holding still
+      if (state.isDragging && state.hasActuallyDragged) amount = 1;
+
+      state.scaleAmount += (amount - state.scaleAmount) * config.SCALE_LERP;
+
+      const scale = 1 - state.scaleAmount * (1 - config.SCALE_MIN);
+      sliderRef.current?.style.setProperty("--slide-scale", scale.toFixed(4));
     }
 
     function snapToNearestSlide() {
@@ -281,6 +293,7 @@ export default function IndexComponent() {
 
       updateMovingState();
       updateSlidePositions();
+      updateScale();
       updateParallax();
 
       requestAnimationFrame(animate);
@@ -308,12 +321,10 @@ export default function IndexComponent() {
 
     function handleTouchStart(e) {
       state.isDragging = true;
-      state.startX = e.touches[0].clientX;
-      state.lastX = state.targetX;
+      state.lastTouchX = e.touches[0].clientX;
       state.dragDistance = 0;
       state.hasActuallyDragged = false;
       state.lastScrollTime = Date.now();
-
       if (state.snapTimeout) {
         clearTimeout(state.snapTimeout);
         state.snapTimeout = null;
@@ -322,13 +333,12 @@ export default function IndexComponent() {
 
     function handleTouchMove(e) {
       if (!state.isDragging) return;
-
-      const deltaX = (e.touches[0].clientX - state.startX) * 1.5;
-      state.targetX = state.lastX + deltaX;
-      state.dragDistance = Math.abs(deltaX);
-
+      const x = e.touches[0].clientX;
+      const deltaX = (x - state.lastTouchX) * 1.5;
+      state.lastTouchX = x;
+      state.targetX += deltaX;
+      state.dragDistance += Math.abs(deltaX);
       if (state.dragDistance > 5) state.hasActuallyDragged = true;
-
       state.lastScrollTime = Date.now();
     }
 
@@ -386,7 +396,14 @@ export default function IndexComponent() {
       onUserInteractionEnd();
     }
 
+    console.log("[slider] effect run", {
+      isVerticalMobile,
+      isHorizontalMobile,
+      n: randomImages.length,
+    });
+
     function handleResize() {
+      console.log("[slider] resize", window.innerWidth, window.innerHeight);
       initializeSlides();
     }
 
@@ -400,7 +417,6 @@ export default function IndexComponent() {
       slider.addEventListener("touchend", handleTouchEnd);
       slider.addEventListener("mousedown", handleMouseDown);
       slider.addEventListener("mouseleave", handleMouseUp);
-      slider.addEventListener("dragstart", (e) => e.preventDefault());
 
       document.addEventListener("mousemove", handleMouseMove);
       document.addEventListener("mouseup", handleMouseUp);
@@ -413,7 +429,6 @@ export default function IndexComponent() {
         slider.removeEventListener("touchend", handleTouchEnd);
         slider.removeEventListener("mousedown", handleMouseDown);
         slider.removeEventListener("mouseleave", handleMouseUp);
-        slider.removeEventListener("dragstart", (e) => e.preventDefault());
 
         document.removeEventListener("mousemove", handleMouseMove);
         document.removeEventListener("mouseup", handleMouseUp);

@@ -895,7 +895,7 @@ export default function PortfolioComponent() {
       <div
         className={`${
           responsive.isMobile || responsive.isTablet ? "hidden" : "flex"
-        } cursor-no-distort fixed right-[-0.5rem] z-[500] xl:h-[calc(100dvh)] w-1/3 pt-24 flex-col justify-start items-end mix-blend-difference select-none pointer-events-none`}
+        } cursor-no-distort fixed right-[-0.5rem] z-[500] xl:h-[calc(100dvh)] w-1/3 flex-col justify-center items-end mix-blend-difference select-none pointer-events-none`}
       >
         {filters.map((filter, index) => (
           <FilterButton
@@ -941,14 +941,14 @@ export default function PortfolioComponent() {
       {/* Mobile Controls */}
       <Motion.div
         ref={menuWrapperRef}
-        initial={{ opacity: 0, scaleX: 0.25, pointerEvents: "none" }}
+        initial={false}
         animate={{
           // x: mobileControlsVisible ? 0 : -100,
           opacity: mobileControlsVisible ? 1 : 0,
-          scaleX: mobileControlsVisible ? 1 : 0.25,
+          scaleX: mobileControlsVisible ? 1 : 1.75,
           pointerEvents: mobileControlsVisible ? "auto" : "none",
         }}
-        exit={{ opacity: 0, scaleX: 1.75, pointerEvents: "none" }}
+        exit={{ opacity: 0, pointerEvents: "none" }}
         transition={{
           delay: 0.15,
           duration: 0.5,

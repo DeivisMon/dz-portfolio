@@ -59,13 +59,13 @@ export default function PhotographerAbout() {
           <img
             src={`${import.meta.env.BASE_URL}images/About.jpg`}
             alt="Fotografas Darius Žvinklys"
-            className="w-full h-full object-cover grayscale hover:grayscale-30 transition-all duration-500"
+            className="w-full h-full object-cover grayscale transition-all duration-500"
             style={{ objectPosition: "center top" }}
           />
         </div>
 
         {/* ─── RIGHT: INFO PANEL ─── */}
-        <div className="flex flex-col justify-between flex-1 px-10 py-8 scrollable-container overflow-x-hidden">
+        <div className="flex flex-col justify-center xl:justify-between flex-1 px-10 py-8 scrollable-container overflow-x-hidden">
           {/* MIDDLE: Name + Bio */}
           <div>
             <div className="flex items-end gap-4 mb-5">

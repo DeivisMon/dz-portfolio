@@ -1,6 +1,6 @@
 import { useResponsive } from "../hooks/useResponsive";
 import PageSlideInTransitions from "../components/layout/PageSlideInTransitions";
-import PhotographerAbout from "../components/test";
+import PhotographerAbout from "../components/AboutMeComponent";
 import WiperDesktop from "../components/layout/WiperDesktop";
 import WiperMobile from "../components/layout/WiperMobile";
 

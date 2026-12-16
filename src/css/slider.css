@@ -24,6 +24,7 @@
   display: flex;
   flex-direction: column;
   justify-items: start;
+  transform: scale(var(--slide-scale, 1));
 }
 
 .slide-image {
@@ -44,7 +45,7 @@
 
 .slide-overlay {
   position: absolute;
-  bottom: -1.75rem;
+  bottom: 0;
   left: 0;
   right: 0;
   display: flex;
@@ -62,6 +63,7 @@
     width: 99vw !important;
     height: 100dvh !important;
     margin: 0 0.5vw;
+    transform: scale(1);
   }
 }
 
@@ -71,5 +73,6 @@
     width: 180px !important;
     height: 100dvh !important;
     margin: 0 2.5px;
+    transform: scale(1);
   }
 }

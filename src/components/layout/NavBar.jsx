@@ -16,6 +16,8 @@ import ClockWithCity from "../utils/ClockWithCity";
 import PhotographerQuoteSlide from "../utils/PhotographerQuoteSlide";
 import MenuBtn from "../utils/MenuButton";
 import MenuOverlayLines from "../utils/MenuOverlayLines";
+import ViewfinderFrame from "../utils/ViewFinder";
+import MovingBackground from "../utils/MovingBackground";
 
 // Timing constants — keep these in sync with the transition objects below.
 // handleNavClick uses them to delay navigation until the overlay has
@@ -192,10 +194,10 @@ export default function NavBar() {
     <>
       {/* Navbar*/}
       <div
-        className={`navbar fixed transition-[z-index] ${isTransitioning ? "z-[2000]" : "z-[501]"} w-full xl:h-[148px] h-[64px] flex items-center justify-between px-4 xl:px-6 pointer-events-none`}
+        className={`navbar fixed transition-[z-index] ${isTransitioning ? "z-[2000]" : "z-[501]"} w-full xl:h-[148px] h-[64px] flex items-center justify-between px-4 xl:px-4 pointer-events-none`}
       >
         {/* Shared row: logo left, quote right */}
-        <div className="fixed xl:top-6 top-0 w-full xl:h-[148px] flex justify-between items-center pointer-events-none ">
+        <div className="fixed xl:top-[26px] top-1 w-full xl:h-[148px] flex justify-between items-center pointer-events-none ">
           {/* LEFT — logo */}
           <div
             className={`pointer-events-auto transition-[z-index]
@@ -289,12 +291,12 @@ export default function NavBar() {
           <>
             <Motion.div
               {...Animations(overlayVariants)}
-              className="fixed top-0 w-full h-[100dvh] flex items-start bg-black/90 justify-center backdrop-blur-2xl z-[999] "
+              className="fixed top-0 w-full h-[100dvh] flex items-start bg-black/90 justify-center backdrop-blur-2xl z-[999] overflow-hidden"
             >
-              {/* <MovingBackground triangleCount={16} /> */}
+              {/* <MovingBackground shapeCount={16} /> */}
 
-              <div className="fixed flex justify-center items-center w-full h-full pointer-events-none">
-                {/* <ViewfinderFrame
+              {/* <div className="fixed flex justify-center items-center w-full h-full pointer-events-none">
+                <ViewfinderFrame
                   className="w-[100%] h-[100%]"
                   iso={400}
                   aperture="1.8"
@@ -303,8 +305,8 @@ export default function NavBar() {
                   battery={77}
                   // focused
                   recording
-                ></ViewfinderFrame> */}
-              </div>
+                ></ViewfinderFrame>
+              </div> */}
               <nav
                 className={` h-[100dvh] w-full ml-4 flex flex-col items-center ${responsive.isCompactHeight ? "justify-start mt-12" : "justify-center"}  ${
                   responsive.isLandscape ? "gap-4" : "gap-8"
@@ -330,7 +332,7 @@ export default function NavBar() {
                       <Link
                         className={`cursor-trigger text-3xl group/button md:text-3xl lg:text-5xl xl:text-[96px] uppercase tracking-[5px] md:tracking-[20px] transition-all duration-500  ${
                           isActive(item.path)
-                            ? "text-accent"
+                            ? "text-accent font-semibold italic"
                             : "text-muted opacity-80"
                         }`}
                         to={item.path}
